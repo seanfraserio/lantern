@@ -2,6 +2,8 @@
 
 Python SDK for [Lantern](https://openlanternai.com) -- agent observability for the enterprise.
 
+Requires Python 3.11 or newer.
+
 ## Quick Start
 
 ```bash
