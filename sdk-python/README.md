@@ -2,7 +2,7 @@
 
 Python SDK for [Lantern](https://openlanternai.com) -- agent observability for the enterprise.
 
-Requires Python 3.11 or newer.
+The published SDK 0.1.3 supports Python 3.10+. Installing from this source tree requires Python 3.11+, as will the planned 0.2.0 release.
 
 ## Quick Start
 
