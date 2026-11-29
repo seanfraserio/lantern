@@ -20,7 +20,7 @@ Each step becomes a span in Lantern, giving you full visibility into the reasoni
 
 ## Prerequisites
 
-- Python 3.10+
+- Python 3.11 or newer (Lantern Python SDK 0.2.0+)
 - An Anthropic API key
 - A Lantern API key (sign up at [openlanternai-dashboard.pages.dev](https://openlanternai-dashboard.pages.dev))
 
