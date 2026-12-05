@@ -18,9 +18,9 @@ pnpm audit --json
 
 Native `better-sqlite3` bindings must match the active Node ABI. After switching Node major versions, rebuild the native module with lifecycle scripts enabled and verify an actual in-memory database query. A successful install or a no-op rebuild alone does not establish native compatibility.
 
-## Remaining security exceptions
+## Patched transitive advisories
 
-- **Production, moderate:** Google Pub/Sub 5 uses OpenTelemetry Core 1.30.1, affected by GHSA-8988-4f7v-96qf. The published fix is Core 2.8+. Keep transport/header size limits, and validate untrusted messaging baggage before propagation. Do not override Pub/Sub's OpenTelemetry dependency across majors; a Pub/Sub 6 migration is separate work and would drop Node 20 support.
-- **Development only, low:** esbuild 0.27.7 is affected by a Windows development-server path traversal advisory; the fix is 0.28.1+. tsup 8.5.1 requires `^0.27.0` (and its bundle-require peer graph also resolves that version). There is no patched release within that range. Do not expose affected esbuild development servers on Windows. Do not globally force a semver-incompatible esbuild minor or upgrade to Node-22-only tsup 9 merely to suppress the audit.
+`pnpm audit` and `pnpm audit --audit-level=high` are both expected to exit 0. Do not add audit ignores, and do not lower `--audit-level`.
 
-Both audit commands intentionally return a nonzero exit while these exceptions remain. Passing build/test/pack gates is not a claim of a vulnerability-free graph.
+- **OpenTelemetry Core** (GHSA-8988-4f7v-96qf) is patched by the parent override `@google-cloud/pubsub>@opentelemetry/core` (`>=2.8.0 <3`). Pub/Sub 5 stays on Node 20 and only constructs `W3CTraceContextPropagator`, which Core 2.12.1 still exports with the same signature. Core 3 and Pub/Sub 6 require Node 22, so do not take those majors and do not replace `@opentelemetry/core` globally.
+- **esbuild** (GHSA-g7r4-m6w7-qqqr) is patched by the version override `esbuild@0.27` (`>=0.28.1 <0.29`). tsup 8.5.1 still declares `esbuild@^0.27.0`; Vite 7.3 allows `^0.28.0`, and `bundle-require` accepts `esbuild@>=0.18`. Do not add a global `esbuild` override, and do not upgrade to Node-22-only tsup 9.

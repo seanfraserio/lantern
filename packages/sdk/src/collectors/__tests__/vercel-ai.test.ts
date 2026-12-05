@@ -249,7 +249,7 @@ describe("wrapStreamText", () => {
     const wrapped = wrapStreamText(fn, tracer, { traceId: traceObj.id });
 
     const result = wrapped({ model: "gpt-4", prompt: "Hi" });
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-empty
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     for await (const _ of result.textStream) { /* drain */ }
 
     const trace = tracer.getTrace(traceObj.id);

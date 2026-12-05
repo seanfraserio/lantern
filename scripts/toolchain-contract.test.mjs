@@ -31,9 +31,9 @@ test('every workspace Vitest declaration uses the patched compatible release', (
 test('build and lint tools stay on patched Node 20 compatible majors', () => {
   const manifest = read('package.json');
   assert.equal(manifest.devDependencies.vite, '^7.3.7');
-  assert.equal(manifest.devDependencies.eslint, '^10.13.0');
-  assert.equal(manifest.devDependencies['@typescript-eslint/parser'], '^8.71.2');
-  assert.equal(manifest.devDependencies['@typescript-eslint/eslint-plugin'], '^8.71.2');
+  assert.equal(manifest.devDependencies.eslint, '^10.16.0');
+  assert.equal(manifest.devDependencies['@typescript-eslint/parser'], '^8.74.0');
+  assert.equal(manifest.devDependencies['@typescript-eslint/eslint-plugin'], '^8.74.0');
   for (const path of manifests()) {
     const packageJson = JSON.parse(readFileSync(path, 'utf8'));
     if (packageJson.devDependencies?.tsup) assert.equal(packageJson.devDependencies.tsup, '^8.5.1', path);
